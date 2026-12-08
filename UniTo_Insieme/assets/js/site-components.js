@@ -6,7 +6,7 @@ const NAV_ITEMS = [
   { href: "faq.html", label: "Come funziona / FAQ" },
   { href: "chi-siamo.html", label: "Chi siamo" },
   { href: "contatti.html", label: "Contatti" },
-  { href: "area-personale.html", label: "Area personale", cls: "account" },
+  { href: "area-personale.html", label: "Accedi / Registrati", cls: "account" },
 ];
 
 function currentPage(el) {

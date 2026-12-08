@@ -615,3 +615,353 @@ h3 {
 .home-project-arrow:hover:not(:disabled){background:#e2f5e9;transform:translateY(-2px)}
 .home-project-arrow:focus-visible{outline:3px solid #e3a73b;outline-offset:3px}
 .home-project-arrow:disabled{opacity:.35;cursor:default;box-shadow:none}
+
+/* Spiegazione del crowdfunding: solo la nuova sezione della home */
+.home-cf-info {
+  padding: 2.5rem 0 3rem;
+  color: var(--ink);
+}
+
+.home-cf-info .home-cf-intro {
+  max-width: 49rem;
+  margin-bottom: 1.5rem;
+}
+
+.home-cf-info .home-cf-intro h2 {
+  margin: .65rem 0 .8rem;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.home-cf-info .home-cf-intro p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.home-cf-info .home-cf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.home-cf-info .home-cf-item {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: #fff;
+}
+
+.home-cf-info .home-cf-icon {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: #e8f1e6;
+  color: var(--green);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.home-cf-info .home-cf-item h3 {
+  margin: 0 0 .65rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.home-cf-info .home-cf-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 48rem) {
+  .home-cf-info {
+    padding: 2rem 0;
+  }
+
+  .home-cf-info .home-cf-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   CSS CARD RACCOLTA FONDI HERO (UniTo Insieme)
+   ========================================================================== */
+
+/* Contenitore principale della Card a destra nella Hero */
+.crowdfund-hero-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  box-shadow: 0 0.8rem 2.2rem rgba(23, 59, 43, 0.08);
+  max-width: 440px;
+  margin-left: auto;
+}
+
+/* Badge con icona moneta fluttuante in alto a destra */
+.floating-coin-badge {
+  position: absolute;
+  top: -0.85rem;
+  right: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #ffffff;
+  border: 1px solid #ebd38a;
+  box-shadow: 0 4px 14px rgba(23, 59, 43, 0.1);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: #7c4a03;
+}
+
+.coin-icon {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: #f59e0b;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Header della card */
+.crowdfund-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #eaf6ee;
+  color: var(--green-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(23, 107, 66, 0.2);
+}
+
+.micro-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Box interno della campagna */
+.campaign-visual-box {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  padding: 1.2rem;
+  margin-bottom: 1.25rem;
+}
+
+.campaign-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.campaign-tag {
+  color: var(--green-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.donors-count {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.campaign-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-bottom: 0.85rem;
+}
+
+/* Cifre raccolte e target */
+.fund-stats {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.fund-raised {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--green);
+  line-height: 1;
+}
+
+.fund-stats small {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.fund-goal {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.fund-goal strong {
+  color: var(--ink);
+}
+
+/* Barra di avanzamento fondi */
+.progress-track {
+  width: 100%;
+  height: 0.65rem;
+  background: #e0eae0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.45rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2da462, var(--green));
+  border-radius: 999px;
+}
+
+.progress-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.percent-badge {
+  color: var(--green-dark);
+  font-weight: 800;
+}
+
+/* Simulatore quote di donazione */
+.donation-simulator {
+  background: #ffffff;
+  border: 1px dashed #b9d8c5;
+  border-radius: 0.75rem;
+  padding: 0.85rem;
+}
+
+.simulator-label {
+  margin: 0 0 0.55rem 0;
+  font-size: 0.8rem;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.amount-chips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.2rem;
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 0.55rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.15;
+  transition: all 0.15s ease;
+}
+
+.chip small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+
+.chip:hover {
+  border-color: var(--green);
+  background: #f1f8f3;
+}
+
+.chip.selected {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.chip.selected small {
+  color: var(--lime);
+}
+
+/* Pulsante principale di donazione nella card */
+.crowdfund-hero-card .btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: var(--green);
+  color: #ffffff;
+  border-radius: 0.65rem;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(23, 107, 66, 0.22);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.crowdfund-hero-card .btn-primary:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 48rem) {
+  .crowdfund-hero-card {
+    max-width: 100%;
+    margin-left: 0;
+  }
+}
+

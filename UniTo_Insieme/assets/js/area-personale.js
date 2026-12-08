@@ -131,4 +131,14 @@ for (const form of document.querySelectorAll('[data-auth-form]')) {
     document.querySelector('#contenuto').scrollIntoView();
   });
 }
+document.querySelectorAll('[data-switch-to]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const targetTab = btn.getAttribute('data-switch-to');
+    const tabToClick = document.querySelector(`[data-auth-tab="${targetTab}"]`);
+    if (tabToClick) {
+      tabToClick.click();
+      tabToClick.focus();
+    }
+  });
+});
 renderProfile();

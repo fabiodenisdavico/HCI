@@ -61,6 +61,20 @@
   }
 
   syncPresets();
+  /* L'importo nell'URL ha precedenza su quello salvato */
+  var donationParam = new URLSearchParams(location.search).get("donazione");
+
+if (donationParam !== null) {
+  var donationValue = Number(donationParam.trim().replace(",", "."));
+
+  var matchingButton = Array.from(presets).find(function (button) {
+    return Number(button.dataset.amount) === donationValue;
+  });
+
+  if (matchingButton) {
+    matchingButton.click();
+  }
+}
 
   /* Invio */
   form.addEventListener("submit", function (event) {

@@ -39,40 +39,94 @@
 <a class="btn secondary" href="chi-siamo.html">Chi siamo</a>
 </div>
 </div>
-<div aria-label="Progetti in evidenza" aria-roledescription="carosello" class="featured-carousel">
-<div aria-live="off" class="carousel-track" id="featured-track">
-<a class="carousel-slide is-active" href="progetto-archivi.html">
-<img alt="Scaffali e documenti di un archivio universitario" fetchpriority="high" src="assets/img/archivi.jpg"/>
-<span class="slide-overlay"><span class="slide-kicker">PROGETTO IN EVIDENZA · 01 / 06</span><strong>La cultura è di tutti.</strong><span>Archivi e biblioteche <span aria-hidden="true">↗</span></span></span>
-</a>
-<a aria-hidden="true" aria-label="Scopri Dispensa solidale" class="carousel-slide" href="progetto-dispensa.html" tabindex="-1">
-<img alt="Volontari distribuiscono generi alimentari" src="assets/img/dispensa.jpg"/>
-<span class="slide-overlay"><span class="slide-kicker">PROGETTO IN EVIDENZA · 02 / 06</span><strong>Un aiuto concreto, insieme.</strong><span>Dispensa solidale <span aria-hidden="true">↗</span></span></span>
-</a>
-<a aria-hidden="true" aria-label="Scopri Sport per tutti" class="carousel-slide" href="progetto-sport.html" tabindex="-1">
-<img alt="Bambini che giocano a calcio all'aperto" src="assets/img/sport.jpg"/>
-<span class="slide-overlay"><span class="slide-kicker">PROGETTO IN EVIDENZA · 03 / 06</span><strong>Lo sport unisce.</strong><span>Sport per tutti <span aria-hidden="true">↗</span></span></span>
-</a>
-<a aria-hidden="true" aria-label="Scopri Studio per tutti" class="carousel-slide" href="progetto-studio.html" tabindex="-1"><img alt="Studenti impegnati nello studio in aula" src="assets/img/studio.jpg"/><span class="slide-overlay"><span class="slide-kicker">PROGETTO IN EVIDENZA · 04 / 06</span><strong>Sosteniamo il diritto allo studio.</strong><span>Studio per tutti <span aria-hidden="true">↗</span></span></span></a>
-<a aria-hidden="true" aria-label="Scopri Ricerca in laboratorio" class="carousel-slide" href="progetto-ricerca.html" tabindex="-1"><img alt="Ricercatore con guanti utilizza una pipetta in laboratorio" src="assets/img/ricerca.jpg"/><span class="slide-overlay"><span class="slide-kicker">PROGETTO IN EVIDENZA · 05 / 06</span><strong>Diamo spazio alle nuove idee.</strong><span>Ricerca in laboratorio <span aria-hidden="true">↗</span></span></span></a>
-<a aria-hidden="true" aria-label="Scopri Competenze digitali" class="carousel-slide" href="progetto-digitale.html" tabindex="-1"><img alt="Aula informatica attrezzata con computer e postazioni" src="assets/img/digitale.jpg"/><span class="slide-overlay"><span class="slide-kicker">PROGETTO IN EVIDENZA · 06 / 06</span><strong>Il digitale alla portata di tutti.</strong><span>Competenze digitali <span aria-hidden="true">↗</span></span></span></a>
-</div>
-<button aria-label="Vai al progetto precedente" class="carousel-side carousel-side-prev" type="button"><span aria-hidden="true">‹</span></button>
-<button aria-label="Vai al progetto successivo" class="carousel-side carousel-side-next" type="button"><span aria-hidden="true">›</span></button>
-<div class="carousel-controls">
-<div aria-label="Seleziona un progetto" class="carousel-dots">
-<button aria-current="true" aria-label="Mostra Archivi e biblioteche" class="carousel-dot is-active" type="button"></button>
-<button aria-label="Mostra Dispensa solidale" class="carousel-dot" type="button"></button>
-<button aria-label="Mostra Sport per tutti" class="carousel-dot" type="button"></button>
-<button aria-label="Mostra Studio per tutti" class="carousel-dot" type="button"></button>
-<button aria-label="Mostra Ricerca in laboratorio" class="carousel-dot" type="button"></button>
-<button aria-label="Mostra Competenze digitali" class="carousel-dot" type="button"></button>
+<div class="crowdfund-hero-card">
+  <div class="floating-coin-badge">
+    <span class="coin-icon">€</span>
+    <span>Micro-donazioni universitarie</span>
+  </div>
+
+  <div class="crowdfund-card-header">
+    <span class="live-badge"><span class="live-dot"></span> Raccolta in corso</span>
+    <span class="micro-label">Iniziativa studentesca</span>
+  </div>
+
+  <div class="campaign-visual-box">
+    <div class="campaign-meta-row">
+      <span class="campaign-tag">Cultura e Accessibilità</span>
+      <span class="donors-count">👥 142 sostenitori</span>
+    </div>
+
+    <div class="campaign-title">Archivi e biblioteche per tutti</div>
+    <p style="font-size: 0.88rem; color: var(--muted); margin: 0 0 1rem 0; line-height: 1.45;">
+      Rendere accessibili i fondi storici e digitalizzare materiali di studio per tutta la comunità universitaria.
+    </p>
+
+    <div class="donation-simulator">
+      <p class="simulator-label">💳 Seleziona l'importo della donazione:</p>
+      <div class="amount-chips">
+        <button type="button" class="chip selected" data-amount="10">
+          10 €
+          <small>Sostegno base</small>
+        </button>
+        <button type="button" class="chip" data-amount="25">
+          25 €
+          <small>Materiale studio</small>
+        </button>
+        <button type="button" class="chip" data-amount="50">
+          50 €
+          <small>Libro accessibile</small>
+        </button>
+        <button type="button" class="chip" data-amount="100">
+          100 €
+          <small>Postazione studio</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pulsante dinamico: cambia testo e URL con query string donazione=X -->
+  <a id="hero-donate-btn"
+     href="checkout-1.html?progetto=archivi&donazione=10"
+     class="btn-primary">
+    <span>Sostieni questo progetto con <span id="hero-donate-amount">10</span> € →</span>
+  </a>
 </div>
 
 </div>
-</div>
-</div>
 </section>
+<section class="home-cf-info" aria-labelledby="home-cf-title">
+  <div class="wrap">
+    <div class="home-cf-intro">
+      <span class="eyebrow">Raccolta fondi universitaria</span>
+      <h2 id="home-cf-title">Piccole donazioni, progetti da realizzare insieme.</h2>
+      <p>
+        UniTo Insieme è una piattaforma di raccolta fondi per i progetti
+        della comunità universitaria. Il <strong>crowdfunding</strong>
+        significa proprio questo: tante persone uniscono le proprie
+        donazioni per sostenere un obiettivo comune.
+      </p>
+    </div>
+
+    <div class="home-cf-grid">
+      <article class="home-cf-item">
+        <span class="home-cf-icon" aria-hidden="true">♡</span>
+        <h3>Scegli un progetto</h3>
+        <p>Scopri le iniziative e gli obiettivi che vuoi sostenere.</p>
+      </article>
+      <article class="home-cf-item">
+        <span class="home-cf-icon" aria-hidden="true">€</span>
+        <h3>Contribuisci con una donazione</h3>
+        <p>Consulta nella scheda del progetto le modalità per dare il tuo contributo.</p>
+      </article>
+      <article class="home-cf-item">
+        <span class="home-cf-icon" aria-hidden="true">↗</span>
+        <h3>Aiuta le idee a crescere</h3>
+        <p>Il tuo contributo si unisce a quello delle altre persone per sostenere il progetto.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <div aria-hidden="true" class="unito-wave-divider"></div><section aria-labelledby="projects-title" class="section wrap">
 <div class="section-head">
 <div>
