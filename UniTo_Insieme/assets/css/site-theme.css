@@ -527,3 +527,73 @@ html.dark-mode :is(.unito-wave-divider, .unito-footer-wave) {
   .theme-switch .theme-knob { transition: none; }
 }
 
+:root { --language-accent: #7b243b; }
+.language-switch {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #cbd2ce;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.language-switch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 4px;
+  left: 4px;
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  border: 2px solid var(--language-accent);
+  border-radius: 50%;
+  background: rgb(123 36 59 / 6%);
+  pointer-events: none;
+  transition: transform .25s ease, background-color .25s ease;
+}
+.language-switch[data-language="en"]::before { transform: translateX(48px); }
+.language-switch .language-button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.language-switch .language-button:hover { background: rgb(123 36 59 / 8%); }
+.language-switch .language-button svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.language-switch .language-button:focus-visible {
+  outline: 3px solid var(--focus, #a3450d);
+  outline-offset: 2px;
+}
+html.dark-mode .language-switch { background: #192720; border-color: #638572; --language-accent: #efa0b7; }
+html.dark-mode .language-switch::before { background: rgb(239 160 183 / 10%); }
+.nav-wrap > .language-switch { margin-left: auto; }
+.nav-wrap > .language-switch + .theme-switch { margin-left: 0; }
+@media (max-width: 520px) {
+  .nav-wrap { flex-wrap: wrap; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .language-switch::before { transition: none; }
+}
+@media (forced-colors: active) {
+  .language-switch::before { border-color: Highlight; }
+  .language-switch .language-button[aria-pressed="true"] { outline: 2px solid Highlight; }
+}

@@ -64,7 +64,7 @@ this.innerHTML = `
       </svg>
       <span class="theme-knob" aria-hidden="true"></span>
     </button>
-
+    <div class="language-switch" data-language-switch role="group" aria-label="Lingua del sito"></div>
     <button aria-controls="mainNav" aria-expanded="false" class="menu-toggle" type="button">Menu</button>
     <nav aria-label="Navigazione principale" class="nav-links" id="mainNav">${links}</nav>
   </div>
