@@ -334,3 +334,196 @@ body { background:#f8faf7; }
 
 /* Controlli carosello: solo frecce laterali, indicatori in basso */
 .featured-carousel .carousel-controls { right:auto; }
+
+
+/* Controllo indipendente da .toggle / .menu-toggle. */
+.theme-switch {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 80px;
+  width: 80px;
+  height: 44px;
+  padding: 0;
+  margin-left: auto;
+  align-items: center;
+  justify-content: space-around;
+  border: 1px solid #b8cfc0;
+  border-radius: 999px;
+  background: #e6f6ec;
+  color: #173b2b;
+  cursor: pointer;
+  isolation: isolate;
+  touch-action: manipulation;
+}
+.theme-switch .theme-icon {
+  position: relative;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+.theme-switch .theme-knob {
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  left: 4px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 7px rgb(0 0 0 / 18%);
+  transition: transform .25s ease, background-color .25s ease;
+  pointer-events: none;
+}
+html { color-scheme: light; }
+html.dark-mode {
+  color-scheme: dark;
+  --ink: #e7f2eb;
+  --green: #80d9a5;
+  --green-dark: #a5e9bf;
+  --lime: #294c39;
+  --cream: #101a16;
+  --muted: #b1c5b9;
+  --line: #355044;
+  --focus: #ffc46b;
+  --brand-ink: #e7f2eb;
+  --brand-green: #80d9a5;
+  --brand-dark-green: #80d9a5;
+  --brand-deep: #102e21;
+  --brand-mint: #243e30;
+  --brand-lime: #294c39;
+  --brand-paper: #101a16;
+  --brand-white: #192720;
+  --brand-muted: #b1c5b9;
+  --brand-line: #355044;
+  --brand-shadow: 0 18px 48px rgb(0 0 0 / 22%);
+  --theme-surface: #192720;
+  --theme-soft: #20382b;
+}
+html.dark-mode .theme-switch {
+  background: #243e30;
+  border-color: #638572;
+  color: #e7f2eb;
+}
+html.dark-mode .theme-switch .theme-knob {
+  transform: translateX(36px);
+  background: #42604e;
+}
+html.dark-mode body {
+  background: var(--brand-paper) !important;
+  color: var(--brand-ink);
+}
+html.dark-mode :is(.top, .site-header, .links, .nav-links) {
+  background: #192720 !important;
+  border-color: var(--line) !important;
+}
+html.dark-mode .notice { background: #102e21 !important; }
+html.dark-mode :is(.links, .nav-links) a:not(.account):not(.nav-cta) {
+  color: var(--ink) !important;
+}
+html.dark-mode :is(.links, .nav-links) a:not(.account):not(.nav-cta):is(:hover, [aria-current="page"], .active) {
+  background: var(--theme-soft) !important;
+  color: #a5e9bf !important;
+}
+html.dark-mode :is(.toggle, .menu-toggle, .skip, .skip-link) {
+  background: var(--theme-surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+html.dark-mode .hero {
+  background: radial-gradient(circle at 78% 18%, #203e2d, transparent 40%),
+              linear-gradient(120deg, #101a16, #16271d) !important;
+}
+html.dark-mode .hero::before { border-color: var(--line); }
+html.dark-mode :is(.hero h1, .intro h1, .campaign-title) { color: var(--ink); }
+html.dark-mode .hero h1 em { color: var(--green); }
+html.dark-mode :is(.hero .lead, .intro p, .hero p) { color: var(--muted); }
+html.dark-mode :is(.hero-pill, .tag, .live-badge, .home-cf-icon, .number, .sim) {
+  background: var(--theme-soft) !important;
+  color: #a5e9bf !important;
+}
+html.dark-mode :is(.card, .project-card, .step, .home-cf-item,
+  .crowdfund-hero-card, .donation-simulator, .impact-panel,
+  .impact-stat, .voices-card, .person, .faq-item, .auth-card,
+  .contact-card, .panel, .content-card, .step-card) {
+  background: var(--theme-surface) !important;
+  color: var(--ink);
+  border-color: var(--line) !important;
+}
+html.dark-mode :is(.steps, .impact-section, .voices-section, .home-cf-info) {
+  background: var(--brand-paper) !important;
+  color: var(--ink);
+}
+html.dark-mode .campaign-visual-box {
+  background: var(--cream);
+  border-color: var(--line);
+}
+html.dark-mode :is(.chip, .filter-btn, .home-project-arrow,
+  .voices-tab, .voices-controls button, .impact-pill) {
+  background: var(--theme-surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+html.dark-mode :is(.chip:hover, .filter-btn:hover, .home-project-arrow:hover,
+  .voices-tab:hover, .voices-controls button:hover) {
+  background: var(--theme-soft) !important;
+}
+html.dark-mode :is(.chip.selected, .filter-btn.active, .voices-tab.is-active) {
+  background: #246b45 !important;
+  color: #fff !important;
+  border-color: #80d9a5 !important;
+}
+html.dark-mode .chip.selected small { color: #d9f2bd; }
+html.dark-mode .floating-coin-badge {
+  background: #302819;
+  color: #ffdb89;
+  border-color: #806633;
+}
+/* Pulsanti verdi: conserviamo testo bianco e fondo sufficientemente scuro. */
+html.dark-mode :is(.btn:not(.secondary), .btn-primary,
+  .links a.account, .nav-links a.account, .nav-links a.nav-cta,
+  .links a.nav-cta, .donate-card-link) {
+  background: #246b45 !important;
+  color: #fff !important;
+}
+html.dark-mode :is(.btn:not(.secondary), .btn-primary,
+  .links a.account, .nav-links a.account, .nav-links a.nav-cta,
+  .links a.nav-cta, .donate-card-link):hover {
+  background: #1b5536 !important;
+}
+html.dark-mode .btn.secondary {
+  background: var(--theme-surface) !important;
+  color: var(--green) !important;
+  border-color: var(--green);
+}
+html.dark-mode .closing-box { background: #203e2d; color: #e7f2eb; }
+html.dark-mode :is(.track, .progress-track) { background: #355044; }
+html.dark-mode :is(input, textarea, select) {
+  background: var(--theme-surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html.dark-mode :is(input, textarea)::placeholder { color: var(--muted); }
+html.dark-mode :is(.impact-stat-detail, .impact-chart-foot,
+  .impact-panel-head p, .impact-legend p, .voices-note, #voices-role) {
+  color: var(--muted);
+}
+html.dark-mode .impact-donut-center {
+  background: var(--theme-surface);
+  color: var(--ink);
+}
+html.dark-mode :is(footer, .redesigned-footer) { background: #0d2319 !important; }
+/* Onda decorativa: nasconde eventuali immagini di sfondo chiare,
+   senza cambiare altezza o struttura del divisore. */
+html.dark-mode :is(.unito-wave-divider, .unito-footer-wave) {
+  background: var(--brand-paper) !important;
+}
+@media (max-width: 520px) {
+  .nav-wrap .theme-switch { flex-basis: 72px; width: 72px; }
+  html.dark-mode .nav-wrap .theme-switch .theme-knob { transform: translateX(28px); }
+  .nav-wrap { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch .theme-knob { transition: none; }
+}
+

@@ -1,12 +1,25 @@
 "use strict";
 
+const NAV_USERS_KEY = "unito-demo-users";
+const NAV_SESSION_KEY = "unito-demo-session";
+
+function navIsLoggedIn() {
+  try {
+    const email = sessionStorage.getItem(NAV_SESSION_KEY);
+    const users = JSON.parse(localStorage.getItem(NAV_USERS_KEY)) || {};
+    return Boolean(email && Object.prototype.hasOwnProperty.call(users, email) && users[email]);
+  } catch {
+    return false;
+  }
+}
+
 const NAV_ITEMS = [
   { href: "index.html", label: "Home" },
   { href: "progetti.html", label: "Progetti" },
   { href: "faq.html", label: "Come funziona / FAQ" },
   { href: "chi-siamo.html", label: "Chi siamo" },
   { href: "contatti.html", label: "Contatti" },
-  { href: "area-personale.html", label: "Accedi / Registrati", cls: "account" },
+  { href: "area-personale.html", label: navIsLoggedIn() ? "Area personale" : "Accedi / Registrati", cls: "account" },
 ];
 
 function currentPage(el) {
@@ -36,11 +49,29 @@ this.innerHTML = `
       <span aria-hidden="true" class="brand-mark">U+</span>
       <span>UniTo Insieme<small>UN PROGETTO STUDENTESCO</small></span>
     </a>
+    <button class="theme-switch" type="button" role="switch"
+        aria-checked="false" aria-label="Modalità scura">
+      <svg class="theme-icon theme-sun" aria-hidden="true" focusable="false"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+      </svg>
+      <svg class="theme-icon theme-moon" aria-hidden="true" focusable="false"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/>
+      </svg>
+      <span class="theme-knob" aria-hidden="true"></span>
+    </button>
+
     <button aria-controls="mainNav" aria-expanded="false" class="menu-toggle" type="button">Menu</button>
     <nav aria-label="Navigazione principale" class="nav-links" id="mainNav">${links}</nav>
   </div>
 </header>`;
     /*this.innerHTML = `
+<a class="skip-link" href="#${target}">Vai al contenuto</a>
+
 <header class="site-header" id="siteHeader">
   <div class="notice">UniTo Insieme · Progetti della comunità universitaria</div>
   <div class="nav-wrap">
@@ -117,3 +148,71 @@ class SiteFooter extends HTMLElement {
 
 customElements.define("site-header", SiteHeader);
 customElements.define("site-footer", SiteFooter);
+
+
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const key = "unito-theme";
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  let preference = null;
+
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === "dark" || saved === "light") preference = saved;
+  } catch (_) {
+    // Il tema funziona anche se il browser blocca la memorizzazione.
+  }
+
+  function syncSwitches() {
+    const dark = root.classList.contains("dark-mode");
+    document.querySelectorAll(".theme-switch").forEach(button => {
+      button.setAttribute("aria-checked", String(dark));
+      button.title = dark ? "Attiva il tema chiaro" : "Attiva il tema scuro";
+    });
+  }
+
+  function applyTheme(theme) {
+    root.classList.toggle("dark-mode", theme === "dark");
+    syncSwitches();
+  }
+
+  applyTheme(preference || (system.matches ? "dark" : "light"));
+
+  document.addEventListener("click", event => {
+    if (!(event.target instanceof Element)) return;
+    if (!event.target.closest(".theme-switch")) return;
+    preference = root.classList.contains("dark-mode") ? "light" : "dark";
+    applyTheme(preference);
+    try { localStorage.setItem(key, preference); } catch (_) {}
+  });
+
+  system.addEventListener("change", event => {
+    if (!preference) applyTheme(event.matches ? "dark" : "light");
+  });
+
+  window.addEventListener("storage", event => {
+    if (event.key !== key && event.key !== null) return;
+    const saved = event.key === null ? null : event.newValue;
+    preference = saved === "dark" || saved === "light" ? saved : null;
+    applyTheme(preference || (system.matches ? "dark" : "light"));
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncSwitches, { once: true });
+  } else {
+    syncSwitches();
+  }
+})();
+
+
+(() => {
+  let saved = null;
+  try { saved = localStorage.getItem("unito-theme"); } catch (_) {}
+  const dark = saved === "dark" ||
+    (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark-mode", dark);
+})();
+
+
+

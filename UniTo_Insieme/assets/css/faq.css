@@ -17,3 +17,88 @@ body:has(.faq-section) main .hero::before{display:none!important}
 .faq-item .faq-question{padding-left:1.4rem;padding-right:1.4rem}
 .faq-item .faq-answer:not([hidden]){padding:0 1.4rem 1.45rem 1.4rem}
 @media(max-width:600px){.faq-item .faq-question{padding-left:1rem;padding-right:1rem}.faq-item .faq-answer:not([hidden]){padding:0 1rem 1.25rem 1rem}}
+
+/* FAQ: sfondo continuo scuro, senza alterare il layout. */
+html.dark-mode body:has(.faq-section) {
+  background: #101a16 !important;
+  color: #e7f2eb;
+}
+html.dark-mode body:has(.faq-section) main {
+  background: radial-gradient(ellipse 65% 650px at 85% 0%, #203e2d 0%, transparent 100%),
+              linear-gradient(180deg, #101a16 0%, #16271d 48%, #101a16 100%);
+}
+/* La regola FAQ originale mantiene la hero trasparente e senza decorazione. */
+html.dark-mode body:has(.faq-section) main .hero {
+  background: transparent !important;
+}
+html.dark-mode body:has(.faq-section) .hero h1,
+html.dark-mode body:has(.faq-section) .faq-section .group h2,
+html.dark-mode body:has(.faq-section) .search-box label {
+  color: #e7f2eb;
+}
+html.dark-mode body:has(.faq-section) .hero p { color: #b1c5b9; }
+/* Un altro foglio usa !important per .eyebrow. */
+html.dark-mode body:has(.faq-section) .hero .eyebrow { color: #a5e9bf !important; }
+html.dark-mode body:has(.faq-section) .hero .eyebrow::before { background: #a5e9bf; }
+
+html.dark-mode body:has(.faq-section) .search-box input,
+html.dark-mode body:has(.faq-section) .faq-nav,
+html.dark-mode body:has(.faq-section) .empty-state {
+  background: #192720;
+  color: #e7f2eb;
+  border-color: #638572;
+}
+html.dark-mode body:has(.faq-section) .search-box input::placeholder {
+  color: #b1c5b9;
+  opacity: 1;
+}
+html.dark-mode body:has(.faq-section) .search-box input:focus {
+  border-color: #a5e9bf;
+  box-shadow: 0 0 0 3px rgb(165 233 191 / 35%);
+  outline: 2px solid #a5e9bf;
+  outline-offset: 2px;
+}
+html.dark-mode body:has(.faq-section) .faq-nav a {
+  color: #c5d9cc;
+}
+html.dark-mode body:has(.faq-section) .faq-nav a:hover {
+  color: #a5e9bf;
+  text-decoration: underline;
+}
+/* Su mobile i link della navigazione hanno uno sfondo bianco dedicato. */
+@media (max-width: 760px) {
+  html.dark-mode body:has(.faq-section) .faq-nav a {
+    background: #20382b;
+    border-color: #638572;
+  }
+}
+html.dark-mode body:has(.faq-section) .faq-item {
+  background: #192720 !important;
+  border-color: #638572 !important;
+  color: #e7f2eb;
+}
+html.dark-mode body:has(.faq-section) .faq-question { color: #e7f2eb; }
+html.dark-mode body:has(.faq-section) .faq-answer { color: #c5d9cc; }
+html.dark-mode body:has(.faq-section) .faq-answer a {
+  color: #a5e9bf;
+  text-decoration: underline;
+}
+html.dark-mode body:has(.faq-section) .plus {
+  background: #294c39;
+  color: #e7f2eb;
+}
+html.dark-mode body:has(.faq-section) .contact-band {
+  background: #183c2a;
+  color: #fff;
+}
+html.dark-mode body:has(.faq-section) .contact-band p { color: #d8e9dd; }
+html.dark-mode body:has(.faq-section) .contact-band a {
+  background: #d9f2bd;
+  color: #173b2b;
+}
+html.dark-mode body:has(.faq-section) :is(.faq-question, .faq-nav a,
+  .faq-answer a, .contact-band a):focus-visible {
+  outline: 3px solid #ffc46b !important;
+  outline-offset: 3px;
+}
+

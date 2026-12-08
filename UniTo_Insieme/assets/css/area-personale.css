@@ -58,6 +58,16 @@ h2 { margin: 0 0 .6rem; font-size: 1.5rem; line-height: 1.25; }
 .submit:hover { background: var(--green-dark); }
 .backend-note { margin-top: 1.5rem; padding: 1rem 1.1rem; border-left: 4px solid var(--green); border-radius: .4rem; background: #e8f1e6; }
 .backend-note p { margin: 0; }
+
+html.dark-mode .backend-note {
+  background: #20382b;
+  color: #e7f2eb;
+  border-left-color: #80d9a5;
+}
+html.dark-mode .backend-note p,
+html.dark-mode .backend-note strong {
+  color: inherit;
+}
 .form-status { margin-top: 1rem; padding: .8rem 1rem; border-radius: .5rem; background: #fff5df; color: #593900; font-weight: 650; }
 .form-status:empty { display: none; }
 
@@ -142,4 +152,53 @@ h2 { margin: 0 0 .6rem; font-size: 1.5rem; line-height: 1.25; }
 }
 @media (prefers-contrast: more) {
   .auth-card { border-color: var(--ink); }
+}
+
+
+/* Area personale: titoli delle sezioni */
+html.dark-mode #dashboard .dash-subtitle {
+  color: #f1faf4;
+}
+
+/* Progetti sostenuti: messaggio quando la lista è vuota */
+html.dark-mode #dashboard .supported-projects > p {
+  color: #c2d6c8;
+}
+
+/* Progetti sostenuti: schede generate dal JavaScript */
+html.dark-mode #dashboard .supported-card {
+  background: #1d3026 !important;
+  border-color: #486657 !important;
+  color: #e7f2eb !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+}
+
+html.dark-mode #dashboard .supported-card strong {
+  color: #f1faf4;
+}
+
+html.dark-mode #dashboard .supported-card small {
+  color: #c2d6c8;
+}
+
+/* Sezione "Scopri altri progetti" */
+html.dark-mode #dashboard .dashboard-projects a {
+  background: #1d3026 !important;
+  border-color: #486657 !important;
+  color: #e7f2eb !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Passaggio del mouse sulle due tipologie di scheda */
+html.dark-mode #dashboard .supported-card:hover,
+html.dark-mode #dashboard .dashboard-projects a:hover {
+  background: #284535 !important;
+  border-color: #80d9a5 !important;
+}
+
+/* Navigazione da tastiera */
+html.dark-mode #dashboard .supported-card:focus-visible,
+html.dark-mode #dashboard .dashboard-projects a:focus-visible {
+  outline: 3px solid #ffc46b !important;
+  outline-offset: 4px !important;
 }

@@ -350,3 +350,98 @@ body:has(.contact-layout) .hero.container::before {
   opacity: 1 !important;
 }
 body:has(.contact-layout) { overflow-x: clip; }
+
+
+/* Contatti: modalità scura */
+html.dark-mode body:has(.contact-layout) {
+  background: #101d16;
+  color: #e7f2eb;
+}
+
+/* Sfumatura dell'intestazione a tutta larghezza */
+html.dark-mode body:has(.contact-layout) .hero.container::before {
+  background:
+    radial-gradient(circle at 78% 18%, #294b38 0%, transparent 40%),
+    linear-gradient(120deg, #13241b 0%, #1c3426 100%);
+}
+
+html.dark-mode body:has(.contact-layout) .hero {
+  color: #e7f2eb;
+}
+
+html.dark-mode body:has(.contact-layout) .hero .eyebrow {
+  background: #315440;
+  color: #e7f2eb;
+}
+
+/* Riquadri principali */
+html.dark-mode .contact-layout .info-card,
+html.dark-mode .contact-layout .form-card {
+  background: #1d3026;
+  border-color: #486657;
+  color: #e7f2eb;
+}
+
+html.dark-mode .contact-layout a {
+  color: #a5e5b9;
+}
+
+/* Avviso recapiti */
+html.dark-mode .contact-layout .notice-card {
+  background: #315440;
+  color: #f1faf4;
+}
+
+/* Campi del modulo */
+html.dark-mode .contact-layout .field input,
+html.dark-mode .contact-layout .field textarea {
+  background: #13241b;
+  border-color: #789b83;
+  color: #f1faf4;
+}
+
+html.dark-mode .contact-layout .field input::placeholder,
+html.dark-mode .contact-layout .field textarea::placeholder {
+  color: #b8ccbf;
+  opacity: 1;
+}
+
+html.dark-mode .contact-layout .field input:focus,
+html.dark-mode .contact-layout .field textarea:focus {
+  outline: 3px solid #80d9a5;
+  border-color: #80d9a5;
+}
+
+/* Errori, pulsante e messaggio di stato */
+html.dark-mode .contact-layout .field.has-error input,
+html.dark-mode .contact-layout .field.has-error textarea {
+  border-color: #ffaaa2;
+}
+
+html.dark-mode .contact-layout .error-text {
+  color: #ffb4ab;
+}
+
+html.dark-mode .contact-layout .submit-btn {
+  background: #80d9a5;
+  color: #102419;
+}
+
+html.dark-mode .contact-layout .submit-btn:hover {
+  background: #b0ebc4;
+}
+
+html.dark-mode .contact-layout .form-status {
+  background: #315440;
+  color: #f1faf4;
+}
+/* Sfondo generale scuro: solo pagina Contatti */
+html.dark-mode:has(.contact-layout),
+html.dark-mode body:has(.contact-layout) {
+  background: #101d16 !important;
+  color: #e7f2eb;
+}
+
+html.dark-mode body:has(.contact-layout) main {
+  background: transparent !important;
+}

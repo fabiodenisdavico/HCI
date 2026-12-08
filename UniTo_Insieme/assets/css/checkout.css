@@ -490,3 +490,180 @@ a {
   margin-right: 6px;
   color: var(--muted);
 }
+
+/* Importo e dati: modalità scura */
+html.dark-mode body:has(#contributionForm) {
+  background: #101d16;
+  color: #e7f2eb;
+}
+
+html.dark-mode body:has(#contributionForm) main a {
+  color: #a5e5b9;
+}
+
+/* Intestazione e percorso */
+html.dark-mode body:has(#contributionForm) .hero {
+  color: #e7f2eb;
+}
+
+html.dark-mode body:has(#contributionForm) .hero p,
+html.dark-mode body:has(#contributionForm) .crumb li + li::before {
+  color: #c2d6c8;
+}
+
+html.dark-mode body:has(#contributionForm) .eyebrow {
+  background: #315440;
+  color: #e7f2eb;
+}
+
+/* Passaggi */
+html.dark-mode body:has(#contributionForm) .steps li {
+  background: #1d3026;
+  border-color: #486657;
+  color: #e7f2eb;
+}
+
+html.dark-mode body:has(#contributionForm) .steps li[aria-current="step"] {
+  background: #80d9a5;
+  border-color: #80d9a5;
+  color: #102419;
+}
+
+/* Pannello modulo e pannello progetto */
+html.dark-mode body:has(#contributionForm) .layout .panel {
+  background: #1d3026;
+  border-color: #486657;
+  color: #e7f2eb;
+}
+
+html.dark-mode body:has(#contributionForm) .side p,
+html.dark-mode #contributionForm .hint {
+  color: #c2d6c8;
+}
+
+/* Avviso simulazione */
+html.dark-mode body:has(#contributionForm) .demo-disclaimer {
+  background: #315440;
+  color: #f1faf4;
+  border-color: #789b83;
+}
+
+/* Importi suggeriti */
+html.dark-mode #contributionForm .choices button {
+  background: #13241b;
+  border-color: #80d9a5;
+  color: #f1faf4;
+}
+
+html.dark-mode #contributionForm .choices button[aria-pressed="true"] {
+  background: #80d9a5;
+  border-color: #80d9a5;
+  color: #102419;
+}
+
+/* Campi */
+html.dark-mode #contributionForm .field input {
+  background: #13241b;
+  border-color: #789b83;
+  color: #f1faf4;
+}
+
+html.dark-mode #contributionForm .field input::placeholder {
+  color: #b8ccbf;
+  opacity: 1;
+}
+
+html.dark-mode #contributionForm .field input:focus {
+  outline: 3px solid #80d9a5;
+  border-color: #80d9a5;
+}
+
+html.dark-mode #contributionForm .field input[aria-invalid="true"] {
+  background: #352321;
+  border-color: #ffaaa2;
+  color: #fff4f2;
+}
+
+html.dark-mode #contributionForm .error {
+  color: #ffb4ab;
+}
+
+/* Avviso di compilazione */
+html.dark-mode #contributionForm .checkout-warning:not([hidden]) {
+  background: #352321;
+  border-color: #ffaaa2;
+  color: #fff4f2;
+}
+
+/* Pulsante principale */
+html.dark-mode #contributionForm .btn {
+  background: #80d9a5;
+  border-color: #80d9a5;
+  color: #102419;
+}
+
+html.dark-mode #contributionForm .btn:hover {
+  background: #b0ebc4;
+  border-color: #b0ebc4;
+}
+
+/* Sfondo generale scuro: solo pagina Importo e dati */
+html.dark-mode:has(#contributionForm),
+html.dark-mode body:has(#contributionForm) {
+  background: #101d16 !important;
+  color: #e7f2eb;
+}
+
+html.dark-mode body:has(#contributionForm) main.container {
+  background: transparent !important;
+}
+
+/* Importo e dati: sfondo dell'hero */
+html.dark-mode body:has(#contributionForm) .hero {
+  background: #101d16 !important;
+  color: #e7f2eb;
+}
+
+/* Rimuove eventuali sfumature decorative sovrapposte */
+html.dark-mode body:has(#contributionForm) .hero::before,
+html.dark-mode body:has(#contributionForm) .hero::after {
+  background: transparent !important;
+}
+
+html.dark-mode body:has(#contributionForm) .hero h1 {
+  color: #f1faf4;
+}
+
+html.dark-mode body:has(#contributionForm) .hero p {
+  color: #c2d6c8;
+}
+
+/* Intestazione Riepilogo: modalità scura */
+html.dark-mode .page-head {
+  background: #101d16 !important;
+  color: #e7f2eb;
+}
+
+html.dark-mode .page-head h1 {
+  color: #f1faf4;
+}
+
+/* Eventuali sfumature decorative dell'intestazione */
+html.dark-mode .page-head::before,
+html.dark-mode .page-head::after {
+  background: transparent !important;
+}
+
+/* Passaggi non attivi */
+html.dark-mode .page-head .steps li {
+  background: #1d3026 !important;
+  border-color: #486657 !important;
+  color: #e7f2eb !important;
+}
+
+/* Passaggio attivo: Riepilogo */
+html.dark-mode .page-head .steps li[aria-current="step"] {
+  background: #80d9a5 !important;
+  border-color: #80d9a5 !important;
+  color: #102419 !important;
+}
